@@ -23,6 +23,8 @@ namespace ShopTARpe25.ApplicationServices.Services
             _fileServices = fileServices;
         }
 
+        //lubab sisetsdada negatiivset are numbrit aga me ei taha seda
+
         public async Task<RealEstate> Create(RealEstateDto dto)
         {
             RealEstate domain = new();

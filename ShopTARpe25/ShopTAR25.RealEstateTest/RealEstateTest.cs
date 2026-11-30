@@ -140,7 +140,7 @@ namespace ShopTARpe25.RealEstateTest
         public async Task Should_UpdateRealEstate_WhenUpdateDataVersion3()
         {
             RealEstateDto dto = MockRealEstateData();
-            RealEstateDto updatedto = MockRealEstateData3();
+            RealEstateDto updatedto = MockRealEstateDatanULL();
 
             var realEstate = await Svc<IRealEstateServices>().Create(dto);
             var result = await Svc<IRealEstateServices>().Update(updatedto);
@@ -149,8 +149,36 @@ namespace ShopTARpe25.RealEstateTest
             Assert.NotEqual(realEstate.Address, result.Address);
 
         }
+        [Fact]
+        public async Task ShouldCreateData_CreateRealEstateWithNegativeArea_WhenAreaIsNegative()
+        {
+            //arrange
+            RealEstateDto dto = MockRealEstateDataNegative();
+
+            //act
+            var createRealestate = await Svc <IRealEstateServices>().Create(dto);
+
+            //assert
+            Assert.NotNull(createRealestate);
 
 
+        }
+
+        //test kontrollib kas Realesate kustutamisel kaob ankeet süsteemis
+        //tuleb kasutdada assert equal ja null
+        [Fact]
+        public async Task Should_RemoveRealEstate()
+        {
+            RealEstateDto dto = MockRealEstateData();
+
+            var realestate = await Svc<IRealEstateServices>().Create(dto);
+            var deleterealestate = await Svc<IRealEstateServices>().Delete((Guid)realestate.Id);
+
+            var result = await Svc<IRealEstateServices>().DetailsAsync((Guid)realestate.Id);
+
+            Assert.Equal(realestate.Id, deleterealestate.Id);
+            Assert.Null(result);
+        }
 
         private RealEstateDto MockRealEstateData()
         {
@@ -192,7 +220,7 @@ namespace ShopTARpe25.RealEstateTest
             };
              
         }
-        private RealEstateDto MockRealEstateData3()
+        private RealEstateDto MockRealEstateDatanULL()
         {
            return new RealEstateDto 
             {
@@ -204,6 +232,19 @@ namespace ShopTARpe25.RealEstateTest
                 UpdatedAt = null
             };
              
+        }
+        private RealEstateDto MockRealEstateDataNegative()
+        {
+            return new RealEstateDto
+            {
+                Area = -43,
+                Address = "Woodland",
+                RoomNumber = 2,
+                BuildingType = "hidout",
+                CreatedAt = DateTime.Now,
+                UpdatedAt = DateTime.Now
+            };
+
         }
     }
 }
